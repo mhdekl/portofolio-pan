@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revan | Creative Frontend Engineer</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Tailwind Configuration for modern premium themes
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        modernDark: '#0B0F19',
+                        modernCardDark: '#1E293B',
+                        modernAccent: '#6366F1', // Indigo premium
+                        modernSecondary: '#EC4899', // Hot Pink gradient
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Modern Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* Modern backdrop blur custom classes */
+        .glass-nav {
+            background: rgba(11, 15, 25, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .light .glass-nav {
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .light .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Custom Hover Glows */
+        .hover-glow:hover {
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.25);
+            transform: translateY(-4px);
+        }
+
+        /* Animated background gradient mesh */
+        @keyframes pulse-gradient {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+        }
+        .bg-mesh-1 {
+            filter: blur(80px);
+            animation: pulse-gradient 8s ease-in-out infinite;
+        }
+        .bg-mesh-2 {
+            filter: blur(100px);
+            animation: pulse-gradient 12s ease-in-out infinite-reverse;
+        }
+
+        /* Minimal scrollbar design */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        .light ::-webkit-scrollbar-track {
+            background: #F8FAFC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366F1;
+        }
+    </style>
+</head>
+<body class="bg-modernDark text-slate-200 transition-colors duration-300 dark:bg-modernDark light:bg-slate-50 light:text-slate-800">
+
+    <!-- DECORATIVE BACKGROUND GLOWS (Mesh Gradient Effect) -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-[-1]">
+        <div class="absolute top-[-10%] left-[-20%] w-[600px] h-[600px] rounded-full bg-indigo-600/20 dark:bg-indigo-600/10 bg-mesh-1"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-pink-600/20 dark:bg-pink-600/10 bg-mesh-2" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- STICKY NAVBAR -->
+    <header class="sticky top-0 z-50 border-b border-slate-800/80 dark:border-slate-800/80 light:border-slate-200/80 glass-nav transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Brand Logo -->
+            <a href="#hero" class="flex items-center space-x-2 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-pink-500 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-indigo-500/20 transition-transform group-hover:scale-105">
+                    R
+                </div>
+                <span class="font-bold text-lg tracking-tight bg-gradient-to-r from-white to-slate-400 dark:from-white dark:to-slate-400 light:from-slate-900 light:to-slate-600 bg-clip-text text-transparent">
+                    revan.os
+                </span>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#hero" class="hover:text-indigo-400 transition-colors">Home</a>
+                <a href="#skills" class="hover:text-indigo-400 transition-colors">Power-Ups</a>
+                <a href="#experience" class="hover:text-indigo-400 transition-colors">History</a>
+                <a href="#blog" class="hover:text-indigo-400 transition-colors">Logs</a>
+            </nav>
+
+            <!-- Interaction Buttons -->
+            <div class="flex items-center space-x-4">
+                <!-- Theme Switcher Button -->
+                <button onclick="toggleTheme()" class="p-2.5 rounded-xl border border-slate-800 dark:border-slate-800 light:border-slate-200 hover:bg-slate-800/50 light:hover:bg-slate-200/50 transition-all" title="Ganti Mode">
+                    <i id="theme-icon" data-lucide="sun" class="w-4 h-4 text-indigo-400"></i>
+                </button>
+                <!-- CTA Button -->
+                <a href="#experience" class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold rounded-xl bg-gradient-to-r from-indigo-500 to-pink-500 hover:from-indigo-600 hover:to-pink-600 text-white shadow-md shadow-indigo-500/10 transition-all hover:-translate-y-0.5 active:translate-y-0">
+                    Let's Talk
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-12 space-y-32">
+
+        <!-- ================= SECTION 1: HERO SECTION ================= -->
+        <section id="hero" class="relative pt-6 md:pt-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Content Info -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full border border-indigo-500/20 bg-indigo-500/10 text-indigo-400 text-xs font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                        <span>Open to Awesome Collaborations!</span>
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white dark:text-white light:text-slate-900">
+                        Yo, Welcome to My <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-500 bg-clip-text text-transparent">Digital Playground!</span> 🚀
+                    </h1>
+                    
+                    <p class="text-base md:text-lg text-slate-400 dark:text-slate-400 light:text-slate-600 leading-relaxed max-w-xl">
+                        Kenalin, gua <strong class="text-white dark:text-white light:text-slate-900">Revan</strong> — Frontend Dev yang hobinya ngerakit UI estetik, interaktif, dan super kenceng biar website lu gak ngebosenin pas di-klik!
+                    </p>
+                    
+                    <p class="text-sm md:text-base text-slate-400/85 dark:text-slate-400/85 light:text-slate-600/85 max-w-2xl leading-relaxed">
+                        Gua bikin website portofolio ini bukan cuma buat pamer CV doang bray. Tujuannya simpel: biar lu bisa ngeliat langsung hasil eksperimen gua nge-coding website yang responsif dan manjain mata. Kalo lu nyari partner collab buat bangun projekan keren dengan taktik kerja cepet dan asik diajak diskusi, lu mendarat di kastil yang bener!
+                    </p>
+
+                    <!-- Interactive Buttons -->
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <button onclick="openFollowModal()" class="flex items-center justify-center px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 hover:opacity-90 text-white font-semibold text-sm shadow-xl shadow-indigo-500/20 transition-all hover:-translate-y-1">
+                            <i data-lucide="sparkles" class="w-4 h-4 mr-2"></i>
+                            <span>Ikuti Perjalanan Gua</span>
+                        </button>
+                        <a href="#skills" class="flex items-center justify-center px-6 py-3.5 rounded-xl border border-slate-800 dark:border-slate-800 light:border-slate-200 hover:bg-slate-800/40 light:hover:bg-slate-100 transition-all text-sm font-semibold">
+                            Intip Power-Up Gua
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Interaction Terminal Component -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card rounded-2xl overflow-hidden hover-glow">
+                        <!-- Terminal Top Header -->
+                        <div class="bg-slate-900/90 light:bg-slate-200 px-4 py-3 border-b border-slate-800 dark:border-slate-800 light:border-slate-300 flex items-center justify-between">
+                            <div class="flex space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                            </div>
+                            <span class="text-xs font-mono text-slate-500 dark:text-slate-500 light:text-slate-600">revan-os.js</span>
+                        </div>
+                        
+                        <!-- Terminal Script Window -->
+                        <div class="p-6 font-mono text-xs md:text-sm space-y-4 bg-slate-950/80 light:bg-slate-50">
+                            <div>
+                                <span class="text-pink-400">const</span> <span class="text-indigo-400">developer</span> = {
+                                <div class="pl-4">
+                                    name: <span class="text-green-400">"Revan"</span>,
+                                    role: <span class="text-green-400">"Creative Frontend Dev"</span>,
+                                    skills: [<span class="text-green-400">"React"</span>, <span class="text-green-400">"NextJS"</span>, <span class="text-green-400">"Tailwind"</span>],
+                                    coffeeLevel: <span class="text-yellow-400">9.5</span>,
+                                    status: <span class="text-green-400">"Ready for Collab"</span>
+                                </div>
+                                };
+                            </div>
+                            <div class="border-t border-slate-800 dark:border-slate-800 light:border-slate-300 pt-4">
+                                <span class="text-pink-400">function</span> <span class="text-indigo-400">sayHello</span>() {
+                                <div class="pl-4">
+                                    console.log(<span class="text-green-400">"Let's craft something amazing!"</span>);
+                                </div>
+                                }
+                            </div>
+                            <!-- Terminal Interactive trigger -->
+                            <div class="pt-2 flex justify-between items-center bg-indigo-500/10 rounded-xl p-3 border border-indigo-500/20">
+                                <span class="text-[11px] text-indigo-300">Mau tes run fungsinya bray?</span>
+                                <button onclick="runSampleCode()" class="px-3 py-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-white font-semibold text-[10px] uppercase tracking-wider transition-colors">
+                                    Run Code
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 2: SKILLS SECTION ================= -->
+        <section id="skills" class="space-y-8 scroll-mt-24">
+            <div class="space-y-2 text-center md:text-left">
+                <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full border border-pink-500/20 bg-pink-500/10 text-pink-400 text-xs font-semibold">
+                    <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                    <span>Premium IT Expertise</span>
+                </div>
+                <h2 class="text-2xl md:text-4xl font-bold text-white dark:text-white light:text-slate-900">
+                    My Power-Ups (IT Skills)
+                </h2>
+                <p class="text-sm md:text-base text-slate-400 dark:text-slate-400 light:text-slate-600 max-w-2xl leading-relaxed">
+                    Setiap skill di bawah ini adalah amunisi andalan gua buat mastiin seluruh infrastruktur IT, jaringan, dan server berjalan mulus tanpa hambatan bray!
+                </p>
+            </div>
+
+            <!-- Skills Grid Wrapper -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Skill Category 1 -->
+                <div class="glass-card p-6 rounded-2xl hover-glow space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
+                            <i data-lucide="server" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-base text-white dark:text-white light:text-slate-900">System & Cloud Admin</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-500 light:text-slate-500">Linux, Docker & AWS Engine</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 dark:text-slate-400 light:text-slate-600 leading-relaxed">
+                        Nge-handle OS Linux server, containerization pake Docker, sampe deploy ke Cloud (AWS/GCP) biar sistem lu tetep tegak berdiri meskipun diserbu traffic brutal.
+                    </p>
+                    <div class="space-y-2 pt-2">
+                        <div class="w-full bg-slate-900 light:bg-slate-200 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-indigo-500 to-pink-500 h-2 rounded-full" style="width: 92%"></div>
+                        </div>
+                        <div class="flex justify-between text-[11px] text-slate-400 font-mono">
+                            <span>Confidence Level</span>
+                            <span>92%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Category 2 -->
+                <div class="glass-card p-6 rounded-2xl hover-glow space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-base text-white dark:text-white light:text-slate-900">Cybersecurity & Network</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-500 light:text-slate-500">Firewall, Pentest & Security Hardening</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 dark:text-slate-400 light:text-slate-600 leading-relaxed">
+                        Ngeracik pertahanan lapis baja! Setup firewall, patching vulnerability, monitoring traffic jaringan, plus taktik anti-heker biar data penting gak gampang jebol tangan jahil.
+                    </p>
+                    <div class="space-y-2 pt-2">
+                        <div class="w-full bg-slate-900 light:bg-slate-200 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-indigo-500 to-pink-500 h-2 rounded-full" style="width: 85%"></div>
+                        </div>
+                        <div class="flex justify-between text-[11px] text-slate-400 font-mono">
+                            <span>Confidence Level</span>
+                            <span>85%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Category 3 -->
+                <div class="glass-card p-6 rounded-2xl hover-glow space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-green-500/10 text-green-400 flex items-center justify-center">
+                            <i data-lucide="database" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-base text-white dark:text-white light:text-slate-900">Database & Support</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-500 light:text-slate-500">SQL/NoSQL, Backups & Troubleshooting</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 dark:text-slate-400 light:text-slate-600 leading-relaxed">
+                        Ngelola database (PostgreSQL/MongoDB) biar query-nya kenceng, backup data otomatis secara berkala, plus urusan troubleshooting hardware/software yang rumit.
+                    </p>
+                    <div class="space-y-2 pt-2">
+                        <div class="w-full bg-slate-900 light:bg-slate-200 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-indigo-500 to-pink-500 h-2 rounded-full" style="width: 88%"></div>
+                        </div>
+                        <div class="flex justify-between text-[11px] text-slate-400 font-mono">
+                            <span>Confidence Level</span>
+                            <span>88%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 3: PENGALAMAN KERJA ================= -->
+        <section id="experience" class="space-y-8 scroll-mt-24">
+            <div class="space-y-2 text-center md:text-left">
+                <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full border border-green-500/20 bg-green-500/10 text-green-400 text-xs font-semibold">
+                    <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+                    <span>Battle History</span>
+                </div>
+                <h2 class="text-2xl md:text-4xl font-bold text-white dark:text-white light:text-slate-900">
+                    Stage Clear History (Pengalaman)
+                </h2>
+                <p class="text-sm md:text-base text-slate-400 dark:text-slate-400 light:text-slate-600 max-w-2xl leading-relaxed">
+                    Daftar kastil legendaris tempat gua melatih skill dan mendeploy aplikasi-aplikasi handal ke ranah production bray.
+                </p>
+            </div>
+
+            <!-- Timeline Structure -->
+            <div class="relative pl-6 md:pl-12 border-l-2 border-slate-800 dark:border-slate-800 light:border-slate-200 ml-4 space-y-12">
+                
+                <!-- Timeline Item 1 -->
+                <div class="relative">
+                    <!-- Glowing Node Badge -->
+                    <div class="absolute -left-[35px] md:-left-[59px] top-1.5 w-6 h-6 md:w-8 md:h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white ring-4 ring-modernDark dark:ring-modernDark light:ring-slate-50 shadow-lg shadow-indigo-500/40">
+                        <i data-lucide="rocket" class="w-3 h-3 md:w-4 md:h-4"></i>
+                    </div>
+                    
+                    <div class="glass-card p-6 rounded-2xl hover-glow space-y-3 relative">
+                        <span class="absolute -top-3 right-6 bg-indigo-500/20 text-indigo-400 text-[10px] font-semibold px-2.5 py-1 rounded-full border border-indigo-500/30">
+                            2024 - PRESENT
+                        </span>
+                        
+                        <div class="space-y-1">
+                            <h3 class="text-base md:text-lg font-bold text-white dark:text-white light:text-slate-900">PT. Kastil Tech Solution</h3>
+                            <p class="text-xs font-semibold text-slate-400 dark:text-slate-400 light:text-slate-500">Frontend Developer & UX Guardian (Full-Time)</p>
+                        </div>
+                        
+                        <p class="text-xs md:text-sm text-slate-400 dark:text-slate-400 light:text-slate-600 leading-relaxed">
+                            Mimpin perbaikan visual dashboard logistik, ngebabat habis load-time berat dari 4 detik jadi cuma 1.5 detik pake taktik lazy loading dan caching yang optimal. Hasilnya bikin client sumringah abis!
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <span class="bg-slate-800/80 dark:bg-slate-800/80 light:bg-slate-200 text-xs px-2.5 py-1 rounded-lg font-mono">ReactJS</span>
+                            <span class="bg-slate-800/80 dark:bg-slate-800/80 light:bg-slate-200 text-xs px-2.5 py-1 rounded-lg font-mono">NextJS</span>
+                            <span class="bg-slate-800/80 dark:bg-slate-800/80 light:bg-slate-200 text-xs px-2.5 py-1 rounded-lg font-mono">Tailwind</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="relative">
+                    <div class="absolute -left-[35px] md:-left-[59px] top-1.5 w-6 h-6 md:w-8 md:h-8 rounded-full bg-pink-500 flex items-center justify-center text-white ring-4 ring-modernDark dark:ring-modernDark light:ring-slate-50 shadow-lg shadow-pink-500/40">
+                        <i data-lucide="check" class="w-3 h-3 md:w-4 md:h-4"></i>
+                    </div>
+                    
+                    <div class="glass-card p-6 rounded-2xl hover-glow space-y-3 relative">
+                        <span class="absolute -top-3 right-6 bg-pink-500/20 text-pink-400 text-[10px] font-semibold px-2.5 py-1 rounded-full border border-pink-500/30">
+                            2022 - 2024
+                        </span>
+                        
+                        <div class="space-y-1">
+                            <h3 class="text-base md:text-lg font-bold text-white dark:text-white light:text-slate-900">Agency Kreatif Sentosa</h3>
+                            <p class="text-xs font-semibold text-slate-400 dark:text-slate-400 light:text-slate-500">Junior UI Web Creator (Full-Time)</p>
+                        </div>
+                        
+                        <p class="text-xs md:text-sm text-slate-400 dark:text-slate-400 light:text-slate-600 leading-relaxed">
+                            Ngerakit lebih dari 15+ micro-site & campaign interactive landing page. Banyak ngerjain animasi-animasi micro-interactions yang bikin landing page-nya keliatan premium sekaligus dinamis.
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <span class="bg-slate-800/80 dark:bg-slate-800/80 light:bg-slate-200 text-xs px-2.5 py-1 rounded-lg font-mono">HTML5/CSS3</span>
+                            <span class="bg-slate-800/80 dark:bg-slate-800/80 light:bg-slate-200 text-xs px-2.5 py-1 rounded-lg font-mono">Sass</span>
+                            <span class="bg-slate-800/80 dark:bg-slate-800/80 light:bg-slate-200 text-xs px-2.5 py-1 rounded-lg font-mono">GSAP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="relative">
+                    <div class="absolute -left-[35px] md:-left-[59px] top-1.5 w-6 h-6 md:w-8 md:h-8 rounded-full bg-green-500 flex items-center justify-center text-white ring-4 ring-modernDark dark:ring-modernDark light:ring-slate-50 shadow-lg shadow-green-500/40">
+                        <i data-lucide="code" class="w-3 h-3 md:w-4 md:h-4"></i>
+                    </div>
+                    
+                    <div class="glass-card p-6 rounded-2xl hover-glow space-y-3 relative">
+                        <span class="absolute -top-3 right-6 bg-green-500/20 text-green-400 text-[10px] font-semibold px-2.5 py-1 rounded-full border border-green-500/30">
+                            2021 (6 MONTHS)
+                        </span>
+                        
+                        <div class="space-y-1">
+                            <h3 class="text-base md:text-lg font-bold text-white dark:text-white light:text-slate-900">Startup Gayeng Jaya</h3>
+                            <p class="text-xs font-semibold text-slate-400 dark:text-slate-400 light:text-slate-500">Web Design Intern</p>
+                        </div>
+                        
+                        <p class="text-xs md:text-sm text-slate-400 dark:text-slate-400 light:text-slate-600 leading-relaxed">
+                            Belajar ngerapihin codebase seliweran, maintain bug laporan user, dan belajar adaptasi kerja bareng tim UI/UX desainer biar hasil coding sesuai sama mockup Figma.
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <span class="bg-slate-800/80 dark:bg-slate-800/80 light:bg-slate-200 text-xs px-2.5 py-1 rounded-lg font-mono">Figma</span>
+                            <span class="bg-slate-800/80 dark:bg-slate-800/80 light:bg-slate-200 text-xs px-2.5 py-1 rounded-lg font-mono">jQuery</span>
+                            <span class="bg-slate-800/80 dark:bg-slate-800/80 light:bg-slate-200 text-xs px-2.5 py-1 rounded-lg font-mono">CSS Grid</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 4: BLOG SECTION ================= -->
+        <section id="blog" class="space-y-8 scroll-mt-24">
+            <div class="space-y-2 text-center md:text-left">
+                <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full border border-indigo-500/20 bg-indigo-500/10 text-indigo-400 text-xs font-semibold">
+                    <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                    <span>Daily Logs</span>
+                </div>
+                <h2 class="text-2xl md:text-4xl font-bold text-white dark:text-white light:text-slate-900">
+                    Daily Quest Logs (Blog)
+                </h2>
+                <p class="text-sm md:text-base text-slate-400 dark:text-slate-400 light:text-slate-600 max-w-2xl leading-relaxed">
+                    Dokumentasi kegiatan, curhatan ngoding tengah malem, update info tech, dan resep bertahan hidup ala developer santuy.
+                </p>
+            </div>
+
+            <!-- Blog Grid Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Blog Card 1 -->
+                <div onclick="readBlogPost('post-1')" class="glass-card rounded-2xl overflow-hidden hover-glow flex flex-col justify-between h-96 group cursor-pointer">
+                    <div class="p-6 space-y-4">
+                        <div class="flex justify-between items-center text-[10px] font-bold text-indigo-400 tracking-wider">
+                            <span>QUEST 1</span>
+                            <span>MAY 2026</span>
+                        </div>
+                        <h3 class="text-base md:text-lg font-bold text-white dark:text-white light:text-slate-900 group-hover:text-indigo-400 transition-colors leading-snug">
+                            Ngerakit Web Game Retro dalam 24 Jam Tanpa Tidur!
+                        </h3>
+                        <p class="text-xs text-slate-400 dark:text-slate-400 light:text-slate-500 leading-relaxed line-clamp-4">
+                            Sumpah bray, ini pengalaman tergila sepanjang karir ngoding gua. Dimulai dari iseng ditantang temen tongkrongan buat bikin game arcade klasik pake Vanilla JS dalam sehari semalem...
+                        </p>
+                    </div>
+                    <div class="p-6 pt-0 flex justify-between items-center border-t border-slate-800/50 dark:border-slate-800/50 light:border-slate-200/50">
+                        <span class="text-xs text-indigo-400 font-semibold group-hover:underline">Buka Log ></span>
+                        <div class="flex items-center text-xs text-slate-500">
+                            <i data-lucide="clock" class="w-3.5 h-3.5 mr-1"></i>
+                            <span>4 min read</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Card 2 -->
+                <div onclick="readBlogPost('post-2')" class="glass-card rounded-2xl overflow-hidden hover-glow flex flex-col justify-between h-96 group cursor-pointer">
+                    <div class="p-6 space-y-4">
+                        <div class="flex justify-between items-center text-[10px] font-bold text-pink-400 tracking-wider">
+                            <span>QUEST 2</span>
+                            <span>APRIL 2026</span>
+                        </div>
+                        <h3 class="text-base md:text-lg font-bold text-white dark:text-white light:text-slate-900 group-hover:text-pink-400 transition-colors leading-snug">
+                            Analisis Tailwind V4 vs V3: Makin Kenceng atau Malah Ribet?
+                        </h3>
+                        <p class="text-xs text-slate-400 dark:text-slate-400 light:text-slate-500 leading-relaxed line-clamp-4">
+                            Yuk bahas santai tentang framework CSS kesayangan sejuta umat! Banyak yang nanya ke gua, "Bang, worth it gak sih migrasi ke Tailwind v4?" Jawabannya tergantung mental lu bray...
+                        </p>
+                    </div>
+                    <div class="p-6 pt-0 flex justify-between items-center border-t border-slate-800/50 dark:border-slate-800/50 light:border-slate-200/50">
+                        <span class="text-xs text-pink-400 font-semibold group-hover:underline">Buka Log ></span>
+                        <div class="flex items-center text-xs text-slate-500">
+                            <i data-lucide="clock" class="w-3.5 h-3.5 mr-1"></i>
+                            <span>5 min read</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Card 3 -->
+                <div onclick="readBlogPost('post-3')" class="glass-card rounded-2xl overflow-hidden hover-glow flex flex-col justify-between h-96 group cursor-pointer">
+                    <div class="p-6 space-y-4">
+                        <div class="flex justify-between items-center text-[10px] font-bold text-green-400 tracking-wider">
+                            <span>QUEST 3</span>
+                            <span>MARCH 2026</span>
+                        </div>
+                        <h3 class="text-base md:text-lg font-bold text-white dark:text-white light:text-slate-900 group-hover:text-green-400 transition-colors leading-snug">
+                            Tips Atur Jam Tidur Buat Devs Biar Gak Tepar Pas Rilis Aplikasi
+                        </h3>
+                        <p class="text-xs text-slate-400 dark:text-slate-400 light:text-slate-500 leading-relaxed line-clamp-4">
+                            Ngoding itu maraton, bukan sprint pendek bray! Banyak dev pemula bangga kalo begadang tiap hari demi ngelarin kerjaan. Padahal, otak yang loyo gara-gara kurang tidur itu malah bikin code lu makin berantakan...
+                        </p>
+                    </div>
+                    <div class="p-6 pt-0 flex justify-between items-center border-t border-slate-800/50 dark:border-slate-800/50 light:border-slate-200/50">
+                        <span class="text-xs text-green-400 font-semibold group-hover:underline">Buka Log ></span>
+                        <div class="flex items-center text-xs text-slate-500">
+                            <i data-lucide="clock" class="w-3.5 h-3.5 mr-1"></i>
+                            <span>3 min read</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="border-t border-slate-800 dark:border-slate-800 light:border-slate-200 bg-slate-950/80 light:bg-slate-100 py-12 px-6 mt-24">
+        <div class="max-w-4xl mx-auto text-center space-y-6">
+            <h3 class="text-sm md:text-base font-extrabold tracking-widest bg-gradient-to-r from-indigo-400 to-pink-500 bg-clip-text text-transparent">
+                THANK YOU FOR PLAYING!
+            </h3>
+            
+            <p class="text-xs md:text-sm text-slate-400 dark:text-slate-400 light:text-slate-600 max-w-xl mx-auto leading-relaxed">
+                Petualangan gak harus selesai disini bray! Lu bisa colek gua lewat sosmed atau email buat ngobrol santai seputar kolaborasi keren atau sekadar ngopi bareng.
+            </p>
+
+            <!-- Social Links -->
+            <div class="flex justify-center gap-4 pt-4">
+                <a href="https://github.com" target="_blank" class="w-10 h-10 rounded-xl border border-slate-800 dark:border-slate-800 light:border-slate-300 flex items-center justify-center hover:bg-slate-800/40 light:hover:bg-slate-200 hover:text-indigo-400 transition-all shadow-md" title="GitHub">
+                    <i data-lucide="github" class="w-5 h-5"></i>
+                </a>
+                <a href="https://linkedin.com" target="_blank" class="w-10 h-10 rounded-xl border border-slate-800 dark:border-slate-800 light:border-slate-300 flex items-center justify-center hover:bg-slate-800/40 light:hover:bg-slate-200 hover:text-indigo-400 transition-all shadow-md" title="LinkedIn">
+                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                </a>
+                <a href="mailto:emailmu@domain.com" class="w-10 h-10 rounded-xl border border-slate-800 dark:border-slate-800 light:border-slate-300 flex items-center justify-center hover:bg-slate-800/40 light:hover:bg-slate-200 hover:text-indigo-400 transition-all shadow-md" title="Email">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                </a>
+            </div>
+
+            <!-- Copyright -->
+            <div class="text-[10px] text-slate-600 pt-6">
+                &copy; 2026 REVAN OS. CRAFTED WITH CLEAN DESIGN PRINCIPLES.
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- MODERN BLOG POST READ MODAL -->
+    <div id="blog-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-card bg-[#0B0F19]/95 dark:bg-[#0B0F19]/95 light:bg-white max-w-2xl w-full max-h-[85vh] overflow-y-auto rounded-2xl p-6 md:p-8 relative">
+            <!-- Close Modal Button -->
+            <button onclick="closeModal('blog-modal')" class="absolute top-4 right-4 p-2 rounded-xl border border-slate-800 dark:border-slate-800 light:border-slate-200 hover:bg-slate-800/50 light:hover:bg-slate-200/50 transition-all">
+                <i data-lucide="x" class="w-4 h-4 text-slate-400"></i>
+            </button>
+            <div id="modal-content" class="space-y-6">
+                <!-- Injected via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODERN FOLLOW ME DIALOG MODAL -->
+    <div id="follow-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-card bg-[#0B0F19]/95 dark:bg-[#0B0F19]/95 light:bg-white max-w-md w-full p-6 md:p-8 rounded-2xl relative text-center space-y-6">
+            <button onclick="closeModal('follow-modal')" class="absolute top-4 right-4 p-2 rounded-xl border border-slate-800 dark:border-slate-800 light:border-slate-200 hover:bg-slate-800/50 light:hover:bg-slate-200/50 transition-all">
+                <i data-lucide="x" class="w-4 h-4 text-slate-400"></i>
+            </button>
+            <div class="space-y-2">
+                <h3 class="text-lg md:text-xl font-bold bg-gradient-to-r from-indigo-400 to-pink-500 bg-clip-text text-transparent">ADD TO PARTY?</h3>
+                <p class="text-sm text-slate-400 dark:text-slate-400 light:text-slate-600">Ikuti perjalanan gua di dunia digital & temukan ide collab hebat!</p>
+            </div>
+            
+            <div class="flex flex-col gap-4">
+                <button onclick="triggerFollowAction('Github')" class="flex items-center justify-center gap-3 px-4 py-3 border border-slate-800 dark:border-slate-800 light:border-slate-200 hover:bg-slate-800/40 light:hover:bg-slate-100 rounded-xl font-semibold text-sm transition-all">
+                    <i data-lucide="github" class="w-5 h-5 text-indigo-400"></i> <span>Mampir Ke Github</span>
+                </button>
+                <button onclick="triggerFollowAction('Linkedin')" class="flex items-center justify-center gap-3 px-4 py-3 border border-slate-800 dark:border-slate-800 light:border-slate-200 hover:bg-slate-800/40 light:hover:bg-slate-100 rounded-xl font-semibold text-sm transition-all">
+                    <i data-lucide="linkedin" class="w-5 h-5 text-indigo-400"></i> <span>Hubungin Di LinkedIn</span>
+                </button>
+                <button onclick="triggerFollowAction('Instagram')" class="flex items-center justify-center gap-3 px-4 py-3 border border-slate-800 dark:border-slate-800 light:border-slate-200 hover:bg-slate-800/40 light:hover:bg-slate-100 rounded-xl font-semibold text-sm transition-all">
+                    <i data-lucide="instagram" class="w-5 h-5 text-indigo-400"></i> <span>Kepoin Instagram</span>
+                </button>
+            </div>
+            
+            <p class="text-[10px] text-slate-500 uppercase tracking-widest font-mono">QUEST COMPLETE: +500 RESPECT POINTS</p>
+        </div>
+    </div>
+
+
+    <!-- INTERACTION LOGIC & DATABASE CODES -->
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        // Theme Manager logic (Dark / Light mode toggle)
+        function toggleTheme() {
+            const htmlElement = document.documentElement;
+            const themeIcon = document.getElementById('theme-icon');
+            
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                htmlElement.classList.add('light');
+                themeIcon.setAttribute('data-lucide', 'moon');
+            } else {
+                htmlElement.classList.remove('light');
+                htmlElement.classList.add('dark');
+                themeIcon.setAttribute('data-lucide', 'sun');
+            }
+            lucide.createIcons();
+        }
+
+        // Run sample terminal simulator command
+        function runSampleCode() {
+            // Dynamic custom non-intrusive alert notification
+            const alertBox = document.createElement('div');
+            alertBox.className = 'fixed top-24 left-1/2 transform -translate-x-1/2 bg-indigo-500/90 text-white font-mono text-xs px-6 py-4 rounded-xl z-50 border border-indigo-400/30 shadow-2xl backdrop-blur-md flex items-center space-x-2';
+            alertBox.innerHTML = `
+                <i data-lucide="terminal" class="w-4 h-4 animate-bounce"></i>
+                <span>$ output: Let's craft something amazing bray! 🚀</span>
+            `;
+            document.body.appendChild(alertBox);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                alertBox.remove();
+            }, 3000);
+        }
+
+        // Modals management helpers
+        function openFollowModal() {
+            document.getElementById('follow-modal').classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function triggerFollowAction(platform) {
+            // Dynamic non-intrusive visual notification instead of alert()
+            const notice = document.createElement('div');
+            notice.className = 'fixed top-24 left-1/2 transform -translate-x-1/2 bg-slate-900 border-2 border-indigo-500 text-slate-100 font-mono text-xs px-6 py-4 rounded-xl z-50 shadow-2xl flex items-center space-x-2';
+            notice.innerHTML = `
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-green-400"></i>
+                <span>LINKED WITH ${platform.toUpperCase()}! (+500 RESPECT XP)</span>
+            `;
+            document.body.appendChild(notice);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                notice.remove();
+                closeModal('follow-modal');
+            }, 2500);
+        }
+
+        // Database for Local Blog Contents
+        const blogDB = {
+            'post-1': {
+                title: "Ngerakit Web Game Retro dalam 24 Jam Tanpa Tidur!",
+                category: "CODING QUEST",
+                date: "MAY 2026",
+                body: `
+                    <p class="font-bold text-lg text-white dark:text-white light:text-slate-900 mb-3">Sumpah bray, ini pengalaman tergila sepanjang karir ngoding gua...</p>
+                    <p class="text-slate-400 dark:text-slate-400 light:text-slate-600 leading-relaxed">
+                        Dimulai dari iseng ditantang temen tongkrongan buat bikin game arcade klasik pake Vanilla JS dalam sehari semalem. Dengan modal kopi hitam cap singa 4 gelas, gua kunci pintu kamar dan mulai ngetik baris demi baris HTML5 Canvas.
+                    </p>
+                    <div class="my-4 p-4 bg-slate-950 rounded-xl border border-slate-800 font-mono text-xs">
+                        // Logika jump gravity yang bikin migren kambuh bray!<br>
+                        this.velocity += this.gravity;<br>
+                        this.y += this.velocity;
+                    </div>
+                    <p class="text-slate-400 dark:text-slate-400 light:text-slate-600 leading-relaxed">
+                        Pas jam menunjukkan pukul 3 pagi, otak gua rasanya udah nge-lag parah. Mana ada bug dimana karakternya malah nembus tanah terus terjun bebas tanpa batas. Tapi pas kelar jam 7 pagi dan semuanya jalan dengan mulus, rasanya kayak abis ngalahin boss terakhir bray! Puas abis!
+                    </p>
+                `
+            },
+            'post-2': {
+                title: "Analisis Tailwind V4 vs V3: Makin Kenceng atau Malah Ribet?",
+                category: "TECH TALK",
+                date: "APRIL 2026",
+                body: `
+                    <p class="font-bold text-lg text-white dark:text-white light:text-slate-900 mb-3">Yuk bahas santai tentang framework CSS kesayangan sejuta umat!</p>
+                    <p class="text-slate-400 dark:text-slate-400 light:text-slate-600 leading-relaxed">
+                        Banyak yang nanya ke gua, "Bang, worth it gak sih migrasi ke Tailwind v4?" Jawabannya tergantung mental lu bray! Tailwind v4 ini ngenalin compiler baru yang super ngebut (Oxide engine) yang ditulis pake Rust. Alhasil build time kerasa makin instan kayak bikin mie instan.
+                    </p>
+                    <p class="text-slate-400 dark:text-slate-400 light:text-slate-600 leading-relaxed mt-2">
+                        Tapi, ada beberapa perubahan cara konfigurasi lewat file CSS utama yang bikin kita kudu adaptasi lagi. Menurut gua, buat project baru langsung sikat aja v4 bray! Tapi buat legacy system, mending santuy dulu daripada entar dapet surprise bug pas deploy.
+                    </p>
+                `
+            },
+            'post-3': {
+                title: "Tips Atur Jam Tidur Buat Devs Biar Gak Tepar Pas Rilis Aplikasi",
+                category: "DEV LIFE",
+                date: "MARCH 2026",
+                body: `
+                    <p class="font-bold text-lg text-white dark:text-white light:text-slate-900 mb-3">Ngoding itu maraton, bukan sprint pendek bray!</p>
+                    <p class="text-slate-400 dark:text-slate-400 light:text-slate-600 leading-relaxed">
+                        Banyak dev pemula bangga kalo begadang tiap hari demi ngelarin kerjaan. Padahal, otak yang loyo gara-gara kurang tidur itu malah bikin code lu makin berantakan (spaghetti code) dan penuh security hole. 
+                    </p>
+                    <p class="text-slate-400 dark:text-slate-400 light:text-slate-600 leading-relaxed mt-2">
+                        Ini dia resep santuy ala gua biar tidur tetep nyenyak kerjaan tetep aman:
+                    </p>
+                    <ul class="list-disc list-inside space-y-1 text-slate-400 dark:text-slate-400 light:text-slate-600 pl-2 mt-2">
+                        <li>Pake teknik Pomodoro: Ngoding 25 menit, melipir bentar renggangin otot 5 menit.</li>
+                        <li>Batesin asupan kafein maksimal jam 5 sore biar malem gampang merem.</li>
+                        <li>Jangan coba-coba iseng nge-push code pas malem jumat sebelum libur weekend bray, bahaya!</li>
+                    </ul>
+                `
+            }
+        };
+
+        // Open and Render Blog Post Inside Modal
+        function readBlogPost(postId) {
+            const post = blogDB[postId];
+            if (!post) return;
+
+            const contentHolder = document.getElementById('modal-content');
+            contentHolder.innerHTML = `
+                <div class="border-b border-slate-800 dark:border-slate-800 light:border-slate-200 pb-4">
+                    <div class="flex justify-between items-center text-[10px] font-mono text-indigo-400 mb-2">
+                        <span>STAGE: ${post.category}</span>
+                        <span>${post.date}</span>
+                    </div>
+                    <h2 class="text-xl md:text-2xl font-bold text-white dark:text-white light:text-slate-900 leading-normal">
+                        ${post.title}
+                    </h2>
+                </div>
+                <div class="space-y-4 text-sm leading-relaxed text-slate-300 dark:text-slate-300 light:text-slate-700">
+                    ${post.body}
+                </div>
+                <div class="pt-4 border-t border-slate-800/50 dark:border-slate-800/50 light:border-slate-200/50 flex justify-between items-center">
+                    <span class="text-xs text-green-400 font-semibold font-mono">QUEST CLEAR!</span>
+                    <button onclick="closeModal('blog-modal')" class="px-4 py-2 bg-gradient-to-r from-indigo-500 to-pink-500 text-white font-semibold rounded-xl text-xs hover:opacity-90 transition-all">
+                        Kembali Ke Playground
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('blog-modal').classList.remove('hidden');
+        }
+
+        // Close modal when user clicks on background overlay
+        document.getElementById('blog-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal('blog-modal');
+            }
+        });
+        document.getElementById('follow-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal('follow-modal');
+            }
+        });
+    </script>
+</body>
+  </html>
